@@ -176,6 +176,15 @@ export const Navbar = ({ onOpenAiAssistant }) => {
             </Link>
           )}
 
+          {/* Login link for quick access */}
+          <Link
+            to="/login"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-primary-400 hover:text-primary-600 font-medium text-xs transition"
+          >
+            <User className="w-3.5 h-3.5" />
+            دخول
+          </Link>
+
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -195,6 +204,8 @@ export const Navbar = ({ onOpenAiAssistant }) => {
           <Link to="/prescription" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-accent-600 font-semibold">📸 رفع روشتة بالذكاء الاصطناعي</Link>
           <Link to="/reminders" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-purple-600 font-medium">منبه الجرعات</Link>
           <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-primary-600 font-bold">لوحة التحكم والمستندات</Link>
+          <Link to="/profile" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-700 dark:text-slate-300 font-medium">👤 الملف الشخصي والسجل الطبي</Link>
+          <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="block py-2.5 mt-1 text-center rounded-xl bg-primary-500 text-white font-bold text-sm">تسجيل الدخول / حساب جديد</Link>
         </div>
       )}
     </header>

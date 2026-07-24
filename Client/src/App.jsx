@@ -14,11 +14,14 @@ import AiAssistantModal from './components/ai/AiAssistantModal';
 import OcrPrescriptionModal from './components/ai/OcrPrescriptionModal';
 
 import HomePage from './pages/public/HomePage';
+import LoginPage from './pages/public/LoginPage';
 import SearchPage from './pages/public/SearchPage';
 import PharmaciesPage from './pages/public/PharmaciesPage';
 import CartPage from './pages/public/CartPage';
 import UserDashboard from './pages/user/UserDashboard';
 import RemindersPage from './pages/user/RemindersPage';
+import ProfilePage from './pages/user/ProfilePage';
+import PrescriptionUploadPage from './pages/user/PrescriptionUploadPage';
 import PharmacistDashboard from './pages/pharmacist/PharmacistDashboard';
 import AdminDashboard from './pages/admin/AdminDashboard';
 
@@ -52,19 +55,23 @@ export function App() {
                           onOpenOcr={() => setOcrModalOpen(true)}
                         />
                       } />
+                      <Route path="/login" element={<LoginPage />} />
                       <Route path="/search" element={<SearchPage />} />
                       <Route path="/pharmacies" element={<PharmaciesPage />} />
                       <Route path="/cart" element={<CartPage />} />
-                      <Route path="/prescription" element={
+                      <Route path="/prescription" element={<PrescriptionUploadPage />} />
+                      <Route path="/reminders" element={<RemindersPage />} />
+                      <Route path="/dashboard" element={<UserDashboard />} />
+                      <Route path="/profile" element={<ProfilePage />} />
+                      <Route path="/pharmacist" element={<PharmacistDashboard />} />
+                      <Route path="/admin" element={<AdminDashboard />} />
+                      {/* Catch-all → Home */}
+                      <Route path="*" element={
                         <HomePage
                           onOpenAiAssistant={() => setAiAssistantOpen(true)}
                           onOpenOcr={() => setOcrModalOpen(true)}
                         />
                       } />
-                      <Route path="/reminders" element={<RemindersPage />} />
-                      <Route path="/dashboard" element={<UserDashboard />} />
-                      <Route path="/pharmacist" element={<PharmacistDashboard />} />
-                      <Route path="/admin" element={<AdminDashboard />} />
                     </Routes>
                   </main>
                 </div>
