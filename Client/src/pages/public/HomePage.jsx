@@ -234,7 +234,7 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPill
           </div>
 
           {/* Category Filter */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 w-full sm:w-auto">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:pb-0 w-full sm:w-auto">
             {categories.map((cat) => (
               <button
                 key={cat.id}
