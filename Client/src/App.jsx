@@ -31,6 +31,7 @@ import PrescriptionUploadPage from './pages/user/PrescriptionUploadPage';
 import LiveOrderTrackingPage from './pages/user/LiveOrderTrackingPage';
 import PharmacistDashboard from './pages/pharmacist/PharmacistDashboard';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import NotFoundPage from './pages/public/NotFoundPage';
 
 import './locales/i18n';
 
@@ -84,16 +85,8 @@ export function App() {
                       <Route path="/insurance" element={<InsuranceCoveragePage />} />
                       <Route path="/pharmacist" element={<PharmacistDashboard />} />
                       <Route path="/admin" element={<AdminDashboard />} />
-                      {/* Catch-all → Home */}
-                      <Route path="*" element={
-                        <HomePage
-                          onOpenAiAssistant={() => setAiAssistantOpen(true)}
-                          onOpenOcr={() => setOcrModalOpen(true)}
-                          onOpenVoice={() => setVoiceSearchOpen(true)}
-                          onOpenPillId={() => setPillIdentifierOpen(true)}
-                          onOpenWhatsapp={() => setWhatsappReminderOpen(true)}
-                        />
-                      } />
+                      {/* 404 Not Found */}
+                      <Route path="*" element={<NotFoundPage />} />
                     </Routes>
                   </main>
                 </div>
