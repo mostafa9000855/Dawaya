@@ -12,16 +12,23 @@ import Footer from './components/common/Footer';
 import ChatWidget from './components/chat/ChatWidget';
 import AiAssistantModal from './components/ai/AiAssistantModal';
 import OcrPrescriptionModal from './components/ai/OcrPrescriptionModal';
+import VoiceSearchModal from './components/ai/VoiceSearchModal';
+import PillIdentifierModal from './components/ai/PillIdentifierModal';
+import WhatsAppReminderModal from './components/ai/WhatsAppReminderModal';
 
 import HomePage from './pages/public/HomePage';
 import LoginPage from './pages/public/LoginPage';
 import SearchPage from './pages/public/SearchPage';
 import PharmaciesPage from './pages/public/PharmaciesPage';
 import CartPage from './pages/public/CartPage';
+import DrugInteractionPage from './pages/public/DrugInteractionPage';
+import ShortageRadarPage from './pages/public/ShortageRadarPage';
+import InsuranceCoveragePage from './pages/public/InsuranceCoveragePage';
 import UserDashboard from './pages/user/UserDashboard';
 import RemindersPage from './pages/user/RemindersPage';
 import ProfilePage from './pages/user/ProfilePage';
 import PrescriptionUploadPage from './pages/user/PrescriptionUploadPage';
+import LiveOrderTrackingPage from './pages/user/LiveOrderTrackingPage';
 import PharmacistDashboard from './pages/pharmacist/PharmacistDashboard';
 import AdminDashboard from './pages/admin/AdminDashboard';
 
@@ -32,6 +39,9 @@ const queryClient = new QueryClient();
 export function App() {
   const [aiAssistantOpen, setAiAssistantOpen] = useState(false);
   const [ocrModalOpen, setOcrModalOpen] = useState(false);
+  const [voiceSearchOpen, setVoiceSearchOpen] = useState(false);
+  const [pillIdentifierOpen, setPillIdentifierOpen] = useState(false);
+  const [whatsappReminderOpen, setWhatsappReminderOpen] = useState(false);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -45,6 +55,8 @@ export function App() {
                   <Navbar
                     onOpenAiAssistant={() => setAiAssistantOpen(true)}
                     onOpenOcr={() => setOcrModalOpen(true)}
+                    onOpenVoice={() => setVoiceSearchOpen(true)}
+                    onOpenPillId={() => setPillIdentifierOpen(true)}
                   />
 
                   <main>
@@ -53,6 +65,9 @@ export function App() {
                         <HomePage
                           onOpenAiAssistant={() => setAiAssistantOpen(true)}
                           onOpenOcr={() => setOcrModalOpen(true)}
+                          onOpenVoice={() => setVoiceSearchOpen(true)}
+                          onOpenPillId={() => setPillIdentifierOpen(true)}
+                          onOpenWhatsapp={() => setWhatsappReminderOpen(true)}
                         />
                       } />
                       <Route path="/login" element={<LoginPage />} />
@@ -63,6 +78,10 @@ export function App() {
                       <Route path="/reminders" element={<RemindersPage />} />
                       <Route path="/dashboard" element={<UserDashboard />} />
                       <Route path="/profile" element={<ProfilePage />} />
+                      <Route path="/drug-checker" element={<DrugInteractionPage />} />
+                      <Route path="/shortage-radar" element={<ShortageRadarPage />} />
+                      <Route path="/order-tracking" element={<LiveOrderTrackingPage />} />
+                      <Route path="/insurance" element={<InsuranceCoveragePage />} />
                       <Route path="/pharmacist" element={<PharmacistDashboard />} />
                       <Route path="/admin" element={<AdminDashboard />} />
                       {/* Catch-all → Home */}
@@ -70,6 +89,9 @@ export function App() {
                         <HomePage
                           onOpenAiAssistant={() => setAiAssistantOpen(true)}
                           onOpenOcr={() => setOcrModalOpen(true)}
+                          onOpenVoice={() => setVoiceSearchOpen(true)}
+                          onOpenPillId={() => setPillIdentifierOpen(true)}
+                          onOpenWhatsapp={() => setWhatsappReminderOpen(true)}
                         />
                       } />
                     </Routes>
@@ -78,7 +100,7 @@ export function App() {
 
                 <Footer />
 
-                {/* Global AI Modals & Chat Widget */}
+                {/* Global Modals & Chat Widgets */}
                 <ChatWidget />
                 <AiAssistantModal
                   isOpen={aiAssistantOpen}
@@ -87,6 +109,18 @@ export function App() {
                 <OcrPrescriptionModal
                   isOpen={ocrModalOpen}
                   onClose={() => setOcrModalOpen(false)}
+                />
+                <VoiceSearchModal
+                  isOpen={voiceSearchOpen}
+                  onClose={() => setVoiceSearchOpen(false)}
+                />
+                <PillIdentifierModal
+                  isOpen={pillIdentifierOpen}
+                  onClose={() => setPillIdentifierOpen(false)}
+                />
+                <WhatsAppReminderModal
+                  isOpen={whatsappReminderOpen}
+                  onClose={() => setWhatsappReminderOpen(false)}
                 />
 
                 <Toaster position="bottom-right" reverseOrder={false} />

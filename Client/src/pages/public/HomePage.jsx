@@ -13,7 +13,13 @@ import {
   HeartPulse,
   Award,
   Activity,
-  CheckCircle2
+  CheckCircle2,
+  Mic,
+  Eye,
+  Truck,
+  CreditCard,
+  MessageSquare,
+  AlertTriangle
 } from 'lucide-react';
 import MedicineCard from '../../components/medicine/MedicineCard';
 import PriceCompareModal from '../../components/medicine/PriceCompareModal';
@@ -21,7 +27,7 @@ import ShortagePredictor from '../../components/ai/ShortagePredictor';
 import PharmacyMap from '../../components/map/PharmacyMap';
 import { mockMedicines } from '../../services/medicineService';
 
-export const HomePage = ({ onOpenAiAssistant, onOpenOcr }) => {
+export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPillId, onOpenWhatsapp }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [compareMedicine, setCompareMedicine] = useState(null);
@@ -46,6 +52,58 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr }) => {
   const filteredMedicines = selectedCategory === 'all'
     ? mockMedicines
     : mockMedicines.filter(m => m.category === selectedCategory);
+
+  const innovationsList = [
+    {
+      title: '🎙️ البحث الصوتي الذكي',
+      desc: 'ابحث عن الأدوية بصوتك باللغة العربية أو الإنجليزية',
+      action: onOpenVoice,
+      badge: 'جديد',
+      color: 'from-red-500 to-pink-500',
+    },
+    {
+      title: '💊 فاحص التفاعلات الدوائية',
+      desc: 'اكتشف التداخلات الخطيرة بين الأدوية قبل تناولها',
+      link: '/drug-checker',
+      badge: 'طبي معتمد',
+      color: 'from-blue-600 to-indigo-600',
+    },
+    {
+      title: '🚨 رادار النواقص وحجز البدائل',
+      desc: 'ارصد نقص الأدوية واحجز البديل الكيميائي المطابق',
+      link: '/shortage-radar',
+      badge: 'طوارئ',
+      color: 'from-amber-500 to-orange-500',
+    },
+    {
+      title: '📲 المعرف البصري للأقراص',
+      desc: 'تعرف على اسم الدواء وجرعته من خلال الشكل واللون',
+      action: onOpenPillId,
+      badge: 'AI Vision',
+      color: 'from-purple-600 to-indigo-600',
+    },
+    {
+      title: '🚴 تتبع الدليفري اللحظي',
+      desc: 'شاهد مكان مندوب التوصيل وسرعة وصوله على الخريطة',
+      link: '/order-tracking',
+      badge: 'مباشر',
+      color: 'from-emerald-500 to-teal-600',
+    },
+    {
+      title: '💳 حاسبة التأمين الطبي',
+      desc: 'احسب نسبة تغطية شركة التأمين والمبلغ المتبقي',
+      link: '/insurance',
+      badge: 'خصم مباشر',
+      color: 'from-blue-500 to-cyan-500',
+    },
+    {
+      title: '📲 تنبيهات الواتساب التلقائية',
+      desc: 'تذكر مواعيد جرعاتك عبر رسائل واتساب مباشرة',
+      action: onOpenWhatsapp,
+      badge: 'WhatsApp',
+      color: 'from-emerald-600 to-green-600',
+    },
+  ];
 
   return (
     <div className="space-y-16 pb-16">
@@ -98,35 +156,25 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr }) => {
             <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
               <button
                 onClick={onOpenOcr}
-                className="px-5 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md hover:shadow-lg text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm flex items-center gap-2 transition hover:scale-105"
+                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-accent-500 to-primary-600 text-white font-bold text-xs sm:text-sm shadow-lg shadow-accent-500/20 hover:scale-105 transition flex items-center gap-2"
               >
-                <FileText className="w-4 h-4 text-accent-500" />
-                📸 رفع روشتة بالذكاء الاصطناعي
+                <FileText className="w-4 h-4" />
+                رفع روشتة بالذكاء الاصطناعي
               </button>
-
+              <button
+                onClick={onOpenVoice}
+                className="px-5 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm hover:border-red-400 hover:text-red-600 transition flex items-center gap-2 shadow-sm"
+              >
+                <Mic className="w-4 h-4 text-red-500 animate-pulse" />
+                البحث والطلب الصوتي
+              </button>
               <button
                 onClick={onOpenAiAssistant}
-                className="px-5 py-3 rounded-2xl bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800 text-primary-700 dark:text-primary-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition hover:scale-105"
+                className="px-5 py-3 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs sm:text-sm hover:bg-slate-800 transition flex items-center gap-2 shadow-lg"
               >
-                <Bot className="w-4 h-4 text-primary-500" />
-                🤖 المساعد الطبي الذكي
+                <Bot className="w-4 h-4 text-accent-400" />
+                المساعد الطبي الذكي
               </button>
-            </div>
-
-            {/* Trust Stats */}
-            <div className="grid grid-cols-3 gap-4 max-w-xl mx-auto pt-6 border-t border-slate-200/60 dark:border-slate-800 text-center">
-              <div>
-                <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">+50,000</div>
-                <div className="text-[11px] text-slate-500 font-medium">مستخدم نشط</div>
-              </div>
-              <div>
-                <div className="text-xl sm:text-2xl font-black text-primary-600 dark:text-primary-400">+1,200</div>
-                <div className="text-[11px] text-slate-500 font-medium">صيدلية معتمدة</div>
-              </div>
-              <div>
-                <div className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400">+15,000</div>
-                <div className="text-[11px] text-slate-500 font-medium">دواء مسجل</div>
-              </div>
             </div>
 
           </div>
@@ -134,134 +182,117 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr }) => {
         </div>
       </section>
 
-      {/* Main Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        
-        {/* Category Filters */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <Activity className="w-5 h-5 text-primary-500" />
-              تصفح الفئات الدوائية
+      {/* Startup Innovations Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="text-center space-y-2">
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+            🚀 تقنيات الرعاية الصحية والحلول المبتكرة
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-500">منظومة متكاملة تهدف لتسهيل الوصول للدواء وحماية صحة المرضى</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {innovationsList.map((item, idx) => {
+            const Content = (
+              <div className="h-full p-5 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all flex flex-col justify-between space-y-3 cursor-pointer group">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-primary-100 text-primary-700 dark:bg-primary-950 dark:text-primary-300">
+                      {item.badge}
+                    </span>
+                    <span className="text-xs text-primary-500 font-bold group-hover:translate-x-1 transition-transform">➔</span>
+                  </div>
+                  <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">{item.title}</h3>
+                  <p className="text-xs text-slate-500 leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            );
+
+            return item.link ? (
+              <Link key={idx} to={item.link}>{Content}</Link>
+            ) : (
+              <div key={idx} onClick={item.action}>{Content}</div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Shortage Predictor Banner */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ShortagePredictor />
+      </section>
+
+      {/* Featured Medicines */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <TrendingUp className="w-6 h-6 text-primary-500" />
+              الأدوية الأكثر طلباً ومقارنة الأسعار
             </h2>
-            <Link to="/search" className="text-xs font-bold text-primary-600 dark:text-primary-400 hover:underline">
-              عرض جميع الفئات ←
-            </Link>
+            <p className="text-xs text-slate-500 mt-1">تصفح وقارن أسعار الدواء عبر مختلف الصيدليات في منطقتك</p>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          {/* Category Filter */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 w-full sm:w-auto">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 shrink-0 border ${
+                className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition ${
                   selectedCategory === cat.id
-                    ? 'bg-primary-500 text-white border-primary-500 shadow-md shadow-primary-500/20'
-                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50'
+                    ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/25'
+                    : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary-300'
                 }`}
               >
-                <span>{cat.icon}</span>
-                <span>{cat.nameAr}</span>
+                <span className="ml-1">{cat.icon}</span>
+                {cat.nameAr}
               </button>
             ))}
           </div>
-        </section>
+        </div>
 
-        {/* AI Medicine Shortage Predictor Banner */}
-        <section>
-          <ShortagePredictor onSelectAlternative={(med) => setCompareMedicine(med)} />
-        </section>
+        {/* Medicines Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {filteredMedicines.map((medicine) => (
+            <MedicineCard
+              key={medicine._id}
+              medicine={medicine}
+              onCompare={(med) => setCompareMedicine(med)}
+            />
+          ))}
+        </div>
+      </section>
 
-        {/* Featured Medicines Grid */}
-        <section className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-black text-slate-900 dark:text-white">الأدوية الأكثر طلباً وتوفراً</h2>
-              <p className="text-xs text-slate-500">أدوية معتمدة ومطابقة للمواصفات الطبية مع ضمان الأسعار الرسمية</p>
-            </div>
-            <Link to="/search" className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-primary-50 hover:text-primary-600 transition">
-              عرض الكتالوج الكامل
-            </Link>
+      {/* Live Map Preview Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <MapPin className="w-6 h-6 text-secondary-500" />
+              خريطة الصيدليات المعتمدة المباشرة
+            </h2>
+            <p className="text-xs text-slate-500 mt-1">خريطة تفاعلية مدعومة بـ Google Maps تحدد أقرب صيدليات لموقعك الحقيقي</p>
           </div>
+          <Link
+            to="/pharmacies"
+            className="text-xs font-bold text-secondary-600 dark:text-secondary-400 hover:underline flex items-center gap-1"
+          >
+            عرض الخريطة الكاملة ➔
+          </Link>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredMedicines.map((med) => (
-              <MedicineCard
-                key={med._id}
-                medicine={med}
-                onComparePrices={(m) => setCompareMedicine(m)}
-                onViewDetails={(m) => navigate(`/search?q=${encodeURIComponent(m.nameAr)}`)}
-              />
-            ))}
-          </div>
-        </section>
+        <PharmacyMap />
+      </section>
 
-        {/* Nearby Interactive Pharmacy Map */}
-        <section className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-secondary-500" />
-                شبكة الصيدليات المعتمدة والقريبة منك
-              </h2>
-              <p className="text-xs text-slate-500">تصفح الصيدليات المفتوحة 24 ساعة، تتبع المخزون اللحظي ومسافة التوصيل</p>
-            </div>
-            <Link to="/pharmacies" className="px-4 py-2 rounded-xl bg-secondary-500 text-white font-bold text-xs shadow-md shadow-secondary-500/20 hover:bg-secondary-600 transition">
-              تصفح كامل خريطة الصيدليات
-            </Link>
-          </div>
+      {/* Price Comparison Modal */}
+      {compareMedicine && (
+        <PriceCompareModal
+          medicine={compareMedicine}
+          onClose={() => setCompareMedicine(null)}
+        />
+      )}
 
-          <PharmacyMap />
-        </section>
-
-        {/* Why Dawaya Platform Highlights */}
-        <section className="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200/80 dark:border-slate-700/80 shadow-xl space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white">لماذا منصة دوائي هي الاختيار الأول؟</h2>
-            <p className="text-xs text-slate-500">تكنولوجيا فائقة التطوير تسخر الذكاء الاصطناعي لخدمة صحتك وسلامة عائلتك</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-primary-100 dark:bg-primary-950 text-primary-600 flex items-center justify-center font-bold text-xl">
-                ⚡
-              </div>
-              <h3 className="font-extrabold text-base text-slate-900 dark:text-white">بدائل الدواء الذكية</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                اكتشف بدائل آمنة تحتوي على نفس المادة الفعالة فوراً عند عدم توفر الدواء في الصيدليات القريبة.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-secondary-100 dark:bg-secondary-950 text-secondary-600 flex items-center justify-center font-bold text-xl">
-                📸
-              </div>
-              <h3 className="font-extrabold text-base text-slate-900 dark:text-white">تحليل الروشتات بالفحص الضوئي</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                التقط صورة للروشتة ليقوم نظام OCR بالتعرف الذكي على أسماء الأدوية وجدولتها تلقائياً.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-600 flex items-center justify-center font-bold text-xl">
-                ⏰
-              </div>
-              <h3 className="font-extrabold text-base text-slate-900 dark:text-white">منبه وتذكير الجرعات الذكي</h3>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                تنبيهات منتظمة بمواعيد أخذ العلاج والجرعات اليومية مع خاصية التنبيه لأفراد العائلة.
-              </p>
-            </div>
-          </div>
-        </section>
-
-      </div>
-
-      {/* Modals */}
-      <PriceCompareModal
-        medicine={compareMedicine}
-        isOpen={!!compareMedicine}
-        onClose={() => setCompareMedicine(null)}
-      />
     </div>
   );
 };
