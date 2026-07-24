@@ -1,56 +1,62 @@
 {
   "appName": "Dawaya",
-  "appSubtitle": "Smart Medicine Ecosystem & Integrated Healthcare Platform",
+  "appSubtitle": "Smart Healthcare & Medicine Ecosystem",
   "nav": {
     "home": "Home",
     "search": "Search Medicine",
-    "pharmacies": "Nearby Pharmacies",
+    "drugChecker": "Drug Interaction",
+    "shortageRadar": "Shortage Radar",
+    "pharmacies": "Pharmacies",
     "prescription": "Upload Prescription",
-    "reminders": "Pill Reminders",
-    "shortages": "Shortage Radar",
-    "orders": "My Orders",
-    "dashboard": "Dashboard",
+    "reminders": "Reminders",
+    "orders": "Order Tracking",
+    "insurance": "Insurance Calc",
+    "dashboard": "My Account",
     "login": "Login",
     "register": "Register",
     "logout": "Logout",
-    "emergency": "Emergency Mode"
+    "demoMode": "Demo Mode:",
+    "patient": "Patient",
+    "pharmacist": "Pharmacist",
+    "admin": "Admin",
+    "pharmaciesConnected": "Pharmacies: Connected (1,240 active)",
+    "aiAssistant": "AI Health Assistant",
+    "liveTracking": "Live Delivery Tracking"
   },
   "hero": {
     "badge": "✨ #1 AI-Powered Healthcare Ecosystem",
     "title": "Find your medicine, compare prices, get delivered in minutes",
-    "subtitle": "Connecting patients, verified pharmacies, and AI healthcare assistants seamlessly in one unified platform.",
-    "searchPlaceholder": "Search by medicine name, active ingredient, or condition...",
+    "subtitle": "Smart healthcare platform connecting 1,200+ verified pharmacies, instant medicine substitutes, OCR prescription reading, and fast delivery.",
+    "searchPlaceholder": "Search by medicine name, active ingredient, or symptom (e.g., Panadol, Augmentin)...",
     "btnSearch": "Quick Search",
-    "btnUploadPrescription": "📸 AI Prescription Upload",
-    "statUsers": "50k+ Active Patients",
-    "statPharmacies": "1,200+ Verified Pharmacies",
-    "statMedicines": "15,000+ Registered Medicines"
+    "btnUploadPrescription": "AI Prescription Upload",
+    "btnVoiceSearch": "Voice Search & Order",
+    "btnAiAssistant": "AI Medical Assistant"
   },
-  "features": {
-    "title": "Why Dawaya Platform?",
-    "subtitle": "Cutting-edge features designed to bring safety, speed, and affordability to healthcare.",
-    "aiAlternatives": "Smart Alternatives Engine",
-    "aiAlternativesDesc": "Find exact active ingredient substitutes instantly when drugs are out of stock.",
-    "priceCompare": "Live Price Comparison",
-    "priceCompareDesc": "Compare prices and exclusive discounts across top surrounding pharmacies.",
-    "prescriptionOcr": "Prescription OCR Analysis",
-    "prescriptionOcrDesc": "Snap a photo of your prescription for instant AI drug recognition & matching.",
-    "mapSearch": "Interactive Pharmacy Map",
-    "mapSearchDesc": "Locate 24/7 pharmacies around you and see real-time inventory availability."
+  "innovations": {
+    "title": "🚀 Smart Healthcare & Technology Innovations",
+    "subtitle": "Integrated ecosystem designed to streamline medicine access and protect patient safety.",
+    "voiceTitle": "🎙️ Smart Voice Search",
+    "voiceDesc": "Order medicine using your voice in Arabic or English",
+    "checkerTitle": "💊 Drug Interaction Checker",
+    "checkerDesc": "Detect dangerous conflicts between medicines before taking them",
+    "shortageTitle": "🚨 Shortage Radar & Substitutes",
+    "shortageDesc": "Track drug shortages and reserve identical active ingredients",
+    "pillIdTitle": "📲 Visual Pill Identifier",
+    "pillIdDesc": "Identify unknown pills by shape, color, and imprint code",
+    "trackingTitle": "🚴 Live Delivery Driver Map",
+    "trackingDesc": "Track your pharmacy delivery rider in real-time on Google Maps",
+    "insuranceTitle": "💳 Insurance Copay Calculator",
+    "insuranceDesc": "Calculate insurance coverage percentage & out-of-pocket copay",
+    "whatsappTitle": "📲 WhatsApp Automated Reminders",
+    "whatsappDesc": "Receive daily dose reminder alerts directly on WhatsApp"
   },
-  "shortageAlert": {
-    "title": "🚨 AI Medicine Shortage Predictor",
-    "subtitle": "Monitoring global supply chain indicators to alert patients and offer safe substitutes."
+  "medicines": {
+    "title": "Most Demanded Medicines & Price Compare",
+    "subtitle": "Browse and compare prices across nearby verified pharmacies"
   },
-  "roles": {
-    "user": "Patient / User",
-    "pharmacist": "Verified Pharmacist",
-    "admin": "System Admin"
-  },
-  "cart": {
-    "title": "Medicine Cart",
-    "checkout": "Proceed to Order",
-    "reserve": "Reserve at Pharmacy",
-    "empty": "Your cart is currently empty"
+  "mapSection": {
+    "title": "Verified Pharmacy Live Google Map",
+    "subtitle": "Interactive map pinpointing surrounding pharmacies with real-time stock status"
   }
 }

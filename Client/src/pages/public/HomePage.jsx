@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Search,
   FileText,
@@ -28,6 +29,7 @@ import PharmacyMap from '../../components/map/PharmacyMap';
 import { mockMedicines } from '../../services/medicineService';
 
 export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPillId, onOpenWhatsapp }) => {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [compareMedicine, setCompareMedicine] = useState(null);
@@ -55,53 +57,46 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPill
 
   const innovationsList = [
     {
-      title: '🎙️ البحث الصوتي الذكي',
-      desc: 'ابحث عن الأدوية بصوتك باللغة العربية أو الإنجليزية',
+      title: t('innovations.voiceTitle', '🎙️ البحث الصوتي الذكي'),
+      desc: t('innovations.voiceDesc', 'ابحث عن الأدوية بصوتك باللغة العربية أو الإنجليزية'),
       action: onOpenVoice,
-      badge: 'جديد',
-      color: 'from-red-500 to-pink-500',
+      badge: 'PRO',
     },
     {
-      title: '💊 فاحص التفاعلات الدوائية',
-      desc: 'اكتشف التداخلات الخطيرة بين الأدوية قبل تناولها',
+      title: t('innovations.checkerTitle', '💊 فاحص التفاعلات الدوائية'),
+      desc: t('innovations.checkerDesc', 'اكتشف التداخلات الخطيرة بين الأدوية قبل تناولها'),
       link: '/drug-checker',
-      badge: 'طبي معتمد',
-      color: 'from-blue-600 to-indigo-600',
+      badge: 'SAFETY',
     },
     {
-      title: '🚨 رادار النواقص وحجز البدائل',
-      desc: 'ارصد نقص الأدوية واحجز البديل الكيميائي المطابق',
+      title: t('innovations.shortageTitle', '🚨 رادار النواقص وحجز البدائل'),
+      desc: t('innovations.shortageDesc', 'ارصد نقص الأدوية واحجز البديل الكيميائي المطابق'),
       link: '/shortage-radar',
-      badge: 'طوارئ',
-      color: 'from-amber-500 to-orange-500',
+      badge: 'RADAR',
     },
     {
-      title: '📲 المعرف البصري للأقراص',
-      desc: 'تعرف على اسم الدواء وجرعته من خلال الشكل واللون',
+      title: t('innovations.pillIdTitle', '📲 المعرف البصري للأقراص'),
+      desc: t('innovations.pillIdDesc', 'تعرف على اسم الدواء وجرعته من خلال الشكل واللون'),
       action: onOpenPillId,
-      badge: 'AI Vision',
-      color: 'from-purple-600 to-indigo-600',
+      badge: 'VISION',
     },
     {
-      title: '🚴 تتبع الدليفري اللحظي',
-      desc: 'شاهد مكان مندوب التوصيل وسرعة وصوله على الخريطة',
+      title: t('innovations.trackingTitle', '🚴 تتبع الدليفري اللحظي'),
+      desc: t('innovations.trackingDesc', 'شاهد مكان مندوب التوصيل وسرعة وصوله على الخريطة'),
       link: '/order-tracking',
-      badge: 'مباشر',
-      color: 'from-emerald-500 to-teal-600',
+      badge: 'LIVE',
     },
     {
-      title: '💳 حاسبة التأمين الطبي',
-      desc: 'احسب نسبة تغطية شركة التأمين والمبلغ المتبقي',
+      title: t('innovations.insuranceTitle', '💳 حاسبة التأمين الطبي'),
+      desc: t('innovations.insuranceDesc', 'احسب نسبة تغطية شركة التأمين والمبلغ المتبقي'),
       link: '/insurance',
-      badge: 'خصم مباشر',
-      color: 'from-blue-500 to-cyan-500',
+      badge: 'COPAY',
     },
     {
-      title: '📲 تنبيهات الواتساب التلقائية',
-      desc: 'تذكر مواعيد جرعاتك عبر رسائل واتساب مباشرة',
+      title: t('innovations.whatsappTitle', '📲 تنبيهات الواتساب التلقائية'),
+      desc: t('innovations.whatsappDesc', 'تذكر مواعيد جرعاتك عبر رسائل واتساب مباشرة'),
       action: onOpenWhatsapp,
-      badge: 'WhatsApp',
-      color: 'from-emerald-600 to-green-600',
+      badge: 'ALERTS',
     },
   ];
 
@@ -118,18 +113,18 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPill
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-slate-800 border border-primary-200 dark:border-primary-800 shadow-md shadow-primary-500/10 animate-fade-in">
               <Sparkles className="w-4 h-4 text-amber-500 fill-amber-500" />
               <span className="text-xs font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
-                المنظومة الأولى الذكية المدعومة بالذكاء الاصطناعي
+                {t('hero.badge', '✨ المنظومة الأولى الذكية المدعومة بالذكاء الاصطناعي')}
               </span>
             </div>
 
             {/* Title */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.25]">
-              ابحث عن دوائك، قارن الأسعار، واستلمه خلال <span className="bg-gradient-to-r from-primary-600 via-accent-500 to-emerald-500 bg-clip-text text-transparent">دقائق</span>
+              {t('hero.title', 'ابحث عن دوائك، قارن الأسعار، واستلمه خلال دقائق')}
             </h1>
 
             {/* Subtitle */}
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              منصة الرعاية الصحية الذكية التي تربطك بأكثر من 1,200 صيدلية معتمدة وتوفر لك بدائل الأدوية، قراءة الروشتات، والتوصيل السريع.
+              {t('hero.subtitle', 'منصة الرعاية الصحية الذكية التي تربطك بأكثر من 1,200 صيدلية معتمدة وتوفر لك بدائل الأدوية، قراءة الروشتات، والتوصيل السريع.')}
             </p>
 
             {/* Search Bar */}
@@ -140,14 +135,14 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPill
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="ابحث باسم الدواء، المادة الفعالة، أو المرض (مثلاً: بانادول، أوجمنتين)..."
+                  placeholder={t('hero.searchPlaceholder', 'ابحث باسم الدواء، المادة الفعالة، أو المرض (مثلاً: بانادول، أوجمنتين)...')}
                   className="w-full bg-transparent border-none text-xs sm:text-sm font-medium text-slate-900 dark:text-white focus:outline-none px-2"
                 />
                 <button
                   type="submit"
                   className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-primary-600 to-accent-600 hover:from-primary-700 hover:to-accent-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-primary-500/25 transition shrink-0 flex items-center gap-1.5"
                 >
-                  بحث سريع
+                  {t('hero.btnSearch', 'بحث سريع')}
                 </button>
               </div>
             </form>
@@ -159,21 +154,21 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPill
                 className="px-5 py-3 rounded-2xl bg-gradient-to-r from-accent-500 to-primary-600 text-white font-bold text-xs sm:text-sm shadow-lg shadow-accent-500/20 hover:scale-105 transition flex items-center gap-2"
               >
                 <FileText className="w-4 h-4" />
-                رفع روشتة بالذكاء الاصطناعي
+                {t('hero.btnUploadPrescription', 'رفع روشتة بالذكاء الاصطناعي')}
               </button>
               <button
                 onClick={onOpenVoice}
                 className="px-5 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm hover:border-red-400 hover:text-red-600 transition flex items-center gap-2 shadow-sm"
               >
                 <Mic className="w-4 h-4 text-red-500 animate-pulse" />
-                البحث والطلب الصوتي
+                {t('hero.btnVoiceSearch', 'البحث والطلب الصوتي')}
               </button>
               <button
                 onClick={onOpenAiAssistant}
                 className="px-5 py-3 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs sm:text-sm hover:bg-slate-800 transition flex items-center gap-2 shadow-lg"
               >
                 <Bot className="w-4 h-4 text-accent-400" />
-                المساعد الطبي الذكي
+                {t('hero.btnAiAssistant', 'المساعد الطبي الذكي')}
               </button>
             </div>
 
@@ -186,9 +181,11 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPill
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="text-center space-y-2">
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-            🚀 تقنيات الرعاية الصحية والحلول المبتكرة
+            {t('innovations.title', '🚀 تقنيات الرعاية الصحية والحلول المبتكرة')}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500">منظومة متكاملة تهدف لتسهيل الوصول للدواء وحماية صحة المرضى</p>
+          <p className="text-xs sm:text-sm text-slate-500">
+            {t('innovations.subtitle', 'منظومة متكاملة تهدف لتسهيل الوصول للدواء وحماية صحة المرضى')}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -228,9 +225,9 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPill
           <div>
             <h2 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
               <TrendingUp className="w-6 h-6 text-primary-500" />
-              الأدوية الأكثر طلباً ومقارنة الأسعار
+              {t('medicines.title', 'الأدوية الأكثر طلباً ومقارنة الأسعار')}
             </h2>
-            <p className="text-xs text-slate-500 mt-1">تصفح وقارن أسعار الدواء عبر مختلف الصيدليات في منطقتك</p>
+            <p className="text-xs text-slate-500 mt-1">{t('medicines.subtitle', 'تصفح وقارن أسعار الدواء عبر مختلف الصيدليات في منطقتك')}</p>
           </div>
 
           {/* Category Filter */}
@@ -270,15 +267,15 @@ export const HomePage = ({ onOpenAiAssistant, onOpenOcr, onOpenVoice, onOpenPill
           <div>
             <h2 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
               <MapPin className="w-6 h-6 text-secondary-500" />
-              خريطة الصيدليات المعتمدة المباشرة
+              {t('mapSection.title', 'خريطة الصيدليات المعتمدة المباشرة')}
             </h2>
-            <p className="text-xs text-slate-500 mt-1">خريطة تفاعلية مدعومة بـ Google Maps تحدد أقرب صيدليات لموقعك الحقيقي</p>
+            <p className="text-xs text-slate-500 mt-1">{t('mapSection.subtitle', 'خريطة تفاعلية مدعومة بـ Google Maps تحدد أقرب صيدليات لموقعك الحقيقي')}</p>
           </div>
           <Link
             to="/pharmacies"
             className="text-xs font-bold text-secondary-600 dark:text-secondary-400 hover:underline flex items-center gap-1"
           >
-            عرض الخريطة الكاملة ➔
+            {t('nav.pharmacies', 'عرض الخريطة الكاملة')} ➔
           </Link>
         </div>
 
