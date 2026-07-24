@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+dist/
+.vite/
+
+# Environment variables (keep API keys private)
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

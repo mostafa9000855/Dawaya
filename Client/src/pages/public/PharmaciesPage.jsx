@@ -141,6 +141,15 @@ export const PharmaciesPage = () => {
                   <CheckCircle className="w-3.5 h-3.5 text-secondary-500" /> التوصيل متاح
                 </span>
               </div>
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${ph.location.lat},${ph.location.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="mt-3 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white font-bold text-[11px] shadow-md shadow-blue-500/20 transition"
+              >
+                🧭 الاتجاهات عبر Google Maps
+              </a>
             </div>
           ))}
         </div>
