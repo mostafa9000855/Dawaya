@@ -5,14 +5,18 @@ import {
   ArrowRight, MessageSquare, Phone, Star, Zap
 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { useTheme } from '../../context/ThemeContext';
 
 export const Footer = () => {
+  const { lang } = useTheme();
   const [email, setEmail] = useState('');
+
+  const isAr = lang === 'ar';
 
   const handleNewsletter = (e) => {
     e.preventDefault();
     if (!email) return;
-    toast.success('تم اشتراكك في النشرة الطبية الأسبوعية! ✅');
+    toast.success(isAr ? 'تم اشتراكك في النشرة الطبية الأسبوعية! ✅' : 'Subscribed to weekly health newsletter! ✅');
     setEmail('');
   };
 
@@ -31,21 +35,25 @@ export const Footer = () => {
               </div>
               <div>
                 <div className="text-xl font-black text-white">دوائي | Dawaya</div>
-                <div className="text-[10px] text-slate-500">منظومة الدواء الذكية</div>
+                <div className="text-[10px] text-slate-500">{isAr ? 'منظومة الدواء الذكية' : 'Smart Medicine Ecosystem'}</div>
               </div>
             </div>
 
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
-              نربط المرضى بأكثر من <span className="text-white font-bold">1,240 صيدلية</span> مرخصة عبر تقنيات الذكاء الاصطناعي. نوفر البدائل، نقارن الأسعار، ونوصّل الدواء خلال دقائق.
+              {isAr ? (
+                <>نربط المرضى بأكثر من <span className="text-white font-bold">1,240 صيدلية</span> مرخصة عبر تقنيات الذكاء الاصطناعي. نوفر البدائل، نقارن الأسعار، ونوصّل الدواء خلال دقائق.</>
+              ) : (
+                <>Connecting patients with over <span className="text-white font-bold">1,240 verified pharmacies</span> via AI. Compare prices, find substitutes, and get medicine delivered in minutes.</>
+              )}
             </p>
 
             {/* Trust Badges */}
             <div className="flex flex-wrap gap-2">
               {[
-                { icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />, label: 'معتمد 100%' },
-                { icon: <Award className="w-3.5 h-3.5 text-amber-400" />, label: 'وزارة الصحة' },
-                { icon: <Star className="w-3.5 h-3.5 text-yellow-400" />, label: '4.9/5 تقييم' },
-                { icon: <Zap className="w-3.5 h-3.5 text-blue-400" />, label: 'توصيل خلال 30 دقيقة' },
+                { icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />, label: isAr ? 'معتمد 100%' : '100% Verified' },
+                { icon: <Award className="w-3.5 h-3.5 text-amber-400" />, label: isAr ? 'وزارة الصحة' : 'Ministry Approved' },
+                { icon: <Star className="w-3.5 h-3.5 text-yellow-400" />, label: '4.9/5 Rating' },
+                { icon: <Zap className="w-3.5 h-3.5 text-blue-400" />, label: isAr ? 'توصيل خلال 30 دقيقة' : '30-min Express Delivery' },
               ].map((b, i) => (
                 <span key={i} className="inline-flex items-center gap-1.5 bg-slate-800/80 border border-slate-700/60 px-2.5 py-1 rounded-full text-[10px] font-bold text-slate-300">
                   {b.icon}{b.label}
@@ -55,13 +63,15 @@ export const Footer = () => {
 
             {/* Newsletter Signup */}
             <form onSubmit={handleNewsletter} className="space-y-2 pt-1">
-              <p className="text-xs font-bold text-slate-300">📧 اشترك في النشرة الطبية الأسبوعية</p>
+              <p className="text-xs font-bold text-slate-300">
+                {isAr ? '📧 اشترك في النشرة الطبية الأسبوعية' : '📧 Subscribe to Weekly Medical Newsletter'}
+              </p>
               <div className="flex gap-2">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="بريدك الإلكتروني..."
+                  placeholder={isAr ? 'بريدك الإلكتروني...' : 'Your email address...'}
                   className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-primary-500 transition"
                 />
                 <button
@@ -77,16 +87,16 @@ export const Footer = () => {
           {/* Col 2: Core Services */}
           <div>
             <h4 className="text-white font-extrabold text-sm mb-4 flex items-center gap-2">
-              💊 خدمات دوائي
+              💊 {isAr ? 'خدمات دوائي' : 'Dawaya Services'}
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                ['ابحث عن دواء', '/search'],
-                ['صيدليات 24 ساعة', '/pharmacies'],
-                ['رفع روشتة بالذكاء الاصطناعي', '/prescription'],
-                ['منبه الجرعات والمواعيد', '/reminders'],
-                ['تتبع الطلب اللحظي', '/order-tracking'],
-                ['فاحص التفاعلات الدوائية', '/drug-checker'],
+                [isAr ? 'ابحث عن دواء' : 'Search Medicine', '/search'],
+                [isAr ? 'صيدليات 24 ساعة' : '24/7 Pharmacies', '/pharmacies'],
+                [isAr ? 'رفع روشتة بالذكاء الاصطناعي' : 'AI Prescription Upload', '/prescription'],
+                [isAr ? 'منبه الجرعات والمواعيد' : 'Pill Reminders', '/reminders'],
+                [isAr ? 'تتبع الطلب اللحظي' : 'Live Order Tracking', '/order-tracking'],
+                [isAr ? 'فاحص التفاعلات الدوائية' : 'Drug Interaction Checker', '/drug-checker'],
               ].map(([label, path]) => (
                 <li key={path}>
                   <Link to={path} className="hover:text-primary-400 transition flex items-center gap-1.5 group">
@@ -101,16 +111,16 @@ export const Footer = () => {
           {/* Col 3: Innovations */}
           <div>
             <h4 className="text-white font-extrabold text-sm mb-4 flex items-center gap-2">
-              🚀 التقنيات والأنظمة
+              🚀 {isAr ? 'التقنيات والأنظمة' : 'Tech & Systems'}
             </h4>
             <ul className="space-y-2.5 text-sm">
               {[
-                ['رادار نقص الأدوية', '/shortage-radar'],
-                ['حاسبة التأمين الطبي', '/insurance'],
-                ['لوحة تحكم المرضى', '/dashboard'],
-                ['بوابة الصيدلي', '/pharmacist'],
-                ['لوحة الإدارة المركزية', '/admin'],
-                ['ملفي الشخصي الطبي', '/profile'],
+                [isAr ? 'رادار نقص الأدوية' : 'Shortage Radar', '/shortage-radar'],
+                [isAr ? 'حاسبة التأمين الطبي' : 'Insurance Copay Calc', '/insurance'],
+                [isAr ? 'لوحة تحكم المرضى' : 'Patient Dashboard', '/dashboard'],
+                [isAr ? 'بوابة الصيدلي' : 'Pharmacist Portal', '/pharmacist'],
+                [isAr ? 'لوحة الإدارة المركزية' : 'Admin Portal', '/admin'],
+                [isAr ? 'ملفي الشخصي الطبي' : 'Medical Profile', '/profile'],
               ].map(([label, path]) => (
                 <li key={path}>
                   <Link to={path} className="hover:text-accent-400 transition flex items-center gap-1.5 group">
@@ -124,13 +134,13 @@ export const Footer = () => {
 
           {/* Col 4: Support & Emergency */}
           <div>
-            <h4 className="text-white font-extrabold text-sm mb-4">📞 الدعم والطوارئ</h4>
+            <h4 className="text-white font-extrabold text-sm mb-4">📞 {isAr ? 'الدعم والطوارئ' : 'Support & Hotline'}</h4>
             <div className="space-y-3">
               {/* Emergency */}
               <div className="p-3 rounded-2xl bg-red-950/40 border border-red-800/50 text-red-300">
                 <div className="flex items-center gap-2 mb-1">
                   <HeartPulse className="w-4 h-4 text-red-400 animate-pulse" />
-                  <span className="text-[10px] font-bold text-red-400">خط طوارئ الصيادلة 24/7</span>
+                  <span className="text-[10px] font-bold text-red-400">{isAr ? 'خط طوارئ الصيادلة 24/7' : '24/7 Pharmacy Hotline'}</span>
                 </div>
                 <div className="text-xl font-black tracking-wider font-mono text-white">19822</div>
               </div>
@@ -146,7 +156,7 @@ export const Footer = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-accent-400" />
-                  <span>القاهرة · الرياض · دبي · عمّان</span>
+                  <span>{isAr ? 'القاهرة · الرياض · دبي · عمّان' : 'Cairo · Riyadh · Dubai · Amman'}</span>
                 </div>
               </div>
 
@@ -170,9 +180,9 @@ export const Footer = () => {
             <span>© {new Date().getFullYear()} دوائي | Dawaya — All rights reserved.</span>
           </div>
           <div className="flex items-center gap-5">
-            <span className="hover:text-slate-300 cursor-pointer transition">شروط الاستخدام</span>
-            <span className="hover:text-slate-300 cursor-pointer transition">سياسة الخصوصية</span>
-            <span className="hover:text-slate-300 cursor-pointer transition">تشفير SSL 256-bit</span>
+            <span className="hover:text-slate-300 cursor-pointer transition">{isAr ? 'شروط الاستخدام' : 'Terms of Use'}</span>
+            <span className="hover:text-slate-300 cursor-pointer transition">{isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}</span>
+            <span className="hover:text-slate-300 cursor-pointer transition">{isAr ? 'تشفير SSL 256-bit' : 'SSL Encryption'}</span>
             <span className="text-slate-700">|</span>
             <span className="text-emerald-600 font-bold">v2.0.0</span>
           </div>

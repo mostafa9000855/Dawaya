@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Clock, Star, Search, ShieldCheck, MessageSquare, CheckCircle } from 'lucide-react';
 import PharmacyMap from '../../components/map/PharmacyMap';
+import { useTheme } from '../../context/ThemeContext';
 
 export const PharmaciesPage = () => {
+  const { lang } = useTheme();
+  const isAr = lang === 'ar';
+
   const [searchCity, setSearchCity] = useState('');
   const [onlyOpen24, setOnlyOpen24] = useState(false);
   const [selectedPharmacy, setSelectedPharmacy] = useState(null);
@@ -14,6 +18,7 @@ export const PharmaciesPage = () => {
       nameAr: 'صيدلية العزبي - المعادي',
       phone: '+201001234567',
       addressAr: 'شارع 9، مبنى 42، المعادي، القاهرة',
+      addressEn: 'Street 9, Building 42, Maadi, Cairo',
       city: 'القاهرة',
       location: { lat: 29.9602, lng: 31.2569 },
       isOpen24: true,
@@ -27,6 +32,7 @@ export const PharmaciesPage = () => {
       nameAr: 'صيدلية سيف - الزمالك',
       phone: '+201009876543',
       addressAr: 'شارع 26 يوليو، الزمالك، القاهرة',
+      addressEn: '26th of July St, Zamalek, Cairo',
       city: 'القاهرة',
       location: { lat: 30.0617, lng: 31.2198 },
       isOpen24: true,
@@ -40,6 +46,7 @@ export const PharmaciesPage = () => {
       nameAr: 'صيدلية الرعاية والشفاء - مصر الجديدة',
       phone: '+201005554433',
       addressAr: 'شارع الميرغني، مصر الجديدة، القاهرة',
+      addressEn: 'El-Merghany St, Heliopolis, Cairo',
       city: 'القاهرة',
       location: { lat: 30.0891, lng: 31.3287 },
       isOpen24: false,
@@ -50,7 +57,7 @@ export const PharmaciesPage = () => {
   ];
 
   const filtered = samplePharmacies.filter(p => {
-    const matchCity = !searchCity || p.addressAr.includes(searchCity) || p.city.includes(searchCity);
+    const matchCity = !searchCity || p.addressAr.includes(searchCity) || (p.addressEn && p.addressEn.toLowerCase().includes(searchCity.toLowerCase()));
     const match24 = !onlyOpen24 || p.isOpen24;
     return matchCity && match24;
   });
@@ -62,9 +69,11 @@ export const PharmaciesPage = () => {
       <div className="space-y-2">
         <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white flex items-center gap-3">
           <MapPin className="w-8 h-8 text-secondary-500" />
-          دليل وخريطة الصيدليات المعتمدة
+          {isAr ? "دليل وخريطة الصيدليات المعتمدة" : "Verified Pharmacy Directory & Google Map"}
         </h1>
-        <p className="text-xs text-slate-500">ابحث عن أقرب صيدلية متوفر لديها دوائك، تواصل معهم مباشرة أو اطلب التوصيل اللحظي</p>
+        <p className="text-xs text-slate-500">
+          {isAr ? "ابحث عن أقرب صيدلية متوفر لديها دوائك، تواصل معهم مباشرة أو اطلب التوصيل اللحظي" : "Locate nearby pharmacies stocking your medicine, contact them directly or get instant express delivery."}
+        </p>
       </div>
 
       {/* Filter Bar */}
@@ -75,7 +84,7 @@ export const PharmaciesPage = () => {
             type="text"
             value={searchCity}
             onChange={(e) => setSearchCity(e.target.value)}
-            placeholder="ابحث بالمنطقة أو المدينة (مثلاً: المعادي، الزمالك)..."
+            placeholder={isAr ? "ابحث بالمنطقة أو المدينة (مثلاً: المعادي، الزمالك)..." : "Filter by area or city (e.g. Maadi, Zamalek)..."}
             className="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl pr-9 pl-3 py-2.5 text-xs font-medium focus:outline-none dark:text-white"
           />
         </div>
@@ -87,7 +96,7 @@ export const PharmaciesPage = () => {
             onChange={(e) => setOnlyOpen24(e.target.checked)}
             className="w-4 h-4 text-secondary-500 rounded focus:ring-secondary-500"
           />
-          <span>عرض الصيدليات المفتوحة 24 ساعة فقط 🌙</span>
+          <span>{isAr ? "عرض الصيدليات المفتوحة 24 ساعة فقط 🌙" : "Show 24/7 Pharmacies Only 🌙"}</span>
         </label>
       </div>
 
@@ -103,42 +112,46 @@ export const PharmaciesPage = () => {
           />
         </div>
 
-        {/* Pharmacy Cards List */}
-        <div className="space-y-4 max-h-[550px] overflow-y-auto pr-1">
+        {/* Sidebar List */}
+        <div className="space-y-4 max-h-[600px] overflow-y-auto pr-1">
+          <h3 className="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-secondary-500" />
+            {isAr ? `الصيدليات القريبة (${filtered.length})` : `Nearby Pharmacies (${filtered.length})`}
+          </h3>
+
           {filtered.map((ph) => (
             <div
               key={ph._id}
               onClick={() => setSelectedPharmacy(ph)}
-              className={`p-4 rounded-3xl border transition-all cursor-pointer ${
+              className={`p-4 rounded-3xl bg-white dark:bg-slate-800 border transition-all cursor-pointer shadow-md hover:shadow-xl ${
                 selectedPharmacy?._id === ph._id
-                  ? 'border-secondary-500 bg-secondary-50/50 dark:bg-secondary-950/40 ring-2 ring-secondary-500/20'
-                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-slate-300 shadow-md'
+                  ? 'border-secondary-500 ring-2 ring-secondary-500/20'
+                  : 'border-slate-200 dark:border-slate-700'
               }`}
             >
-              <div className="flex gap-3 items-start">
-                <img src={ph.image} alt={ph.nameAr} className="w-16 h-16 rounded-2xl object-cover shrink-0" />
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">{ph.nameAr}</h3>
-                    <span className="text-xs font-bold text-amber-500 flex items-center gap-0.5">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> {ph.rating}
+              <div className="flex gap-3">
+                <img src={ph.image} alt={ph.name} className="w-16 h-16 rounded-2xl object-cover shrink-0" />
+                <div className="space-y-1">
+                  <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">{isAr ? ph.nameAr : ph.name}</h4>
+                  <p className="text-xs text-slate-400 flex items-center gap-1">
+                    <MapPin className="w-3 h-3 text-slate-400" /> {isAr ? ph.addressAr : ph.addressEn}
+                  </p>
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="flex items-center text-amber-500 font-bold">
+                      <Star className="w-3.5 h-3.5 fill-amber-500 mr-0.5" /> {ph.rating} ({ph.reviewCount})
                     </span>
-                  </div>
-                  <div className="text-xs text-slate-500 flex items-center gap-1 mt-1">
-                    <MapPin className="w-3 h-3 text-secondary-500 shrink-0" /> {ph.addressAr}
-                  </div>
-                  <div className="text-xs text-slate-500 flex items-center gap-1 mt-1 font-mono">
-                    <Phone className="w-3 h-3 text-primary-500 shrink-0" /> {ph.phone}
+                    <span className="text-slate-400">·</span>
+                    <span className="text-slate-500 font-mono">{ph.phone}</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-3 mt-3 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-xs">
                 <span className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${ph.isOpen24 ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}`}>
-                  {ph.isOpen24 ? 'خدمة 24 ساعة' : 'مفتوح الآن'}
+                  {ph.isOpen24 ? (isAr ? 'خدمة 24 ساعة' : '24/7 Open') : (isAr ? 'مفتوح الآن' : 'Open Now')}
                 </span>
                 <span className="text-secondary-600 dark:text-secondary-400 font-bold flex items-center gap-1">
-                  <CheckCircle className="w-3.5 h-3.5 text-secondary-500" /> التوصيل متاح
+                  <CheckCircle className="w-3.5 h-3.5 text-secondary-500" /> {isAr ? 'التوصيل متاح' : 'Delivery Available'}
                 </span>
               </div>
               <a
@@ -148,7 +161,7 @@ export const PharmaciesPage = () => {
                 onClick={(e) => e.stopPropagation()}
                 className="mt-3 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white font-bold text-[11px] shadow-md shadow-blue-500/20 transition"
               >
-                🧭 الاتجاهات عبر Google Maps
+                🧭 {isAr ? "الاتجاهات عبر Google Maps" : "Get Google Maps Directions"}
               </a>
             </div>
           ))}

@@ -1,8 +1,11 @@
 import React from 'react';
 import { AlertTriangle, TrendingDown, RefreshCw, ShieldCheck, ArrowRight } from 'lucide-react';
 import { mockMedicines } from '../../services/medicineService';
+import { useTheme } from '../../context/ThemeContext';
 
 export const ShortagePredictor = ({ onSelectAlternative }) => {
+  const { lang } = useTheme();
+  const isAr = lang === 'ar';
   const shortageItems = mockMedicines.filter(m => m.shortageRisk === 'medium' || m.shortageRisk === 'high');
 
   return (
@@ -22,18 +25,20 @@ export const ShortagePredictor = ({ onSelectAlternative }) => {
             </div>
             <div>
               <h3 className="text-lg font-bold flex items-center gap-2">
-                نظام رادار التنبؤ بنقص الأدوية
+                {isAr ? 'نظام رادار التنبؤ بنقص الأدوية' : 'AI Medicine Shortage Predictor Radar'}
                 <span className="text-[10px] bg-red-500/30 text-red-300 border border-red-500/40 px-2.5 py-0.5 rounded-full">
-                  تحديث لحظي
+                  {isAr ? 'تحديث لحظي' : 'Live Feed'}
                 </span>
               </h3>
-              <p className="text-xs text-slate-400">نظام ذكاء اصطناعي يحلل طلبات السوق وسلاسل التوريد للتنبؤ بنقص الدواء مبكراً توفيراً لبدائل آمنة</p>
+              <p className="text-xs text-slate-400">
+                {isAr ? 'نظام ذكاء اصطناعي يحلل طلبات السوق وسلاسل التوريد للتنبؤ بنقص الدواء مبكراً توفيراً لبدائل آمنة' : 'AI algorithm analyzing market supply chains to predict drug shortages and suggest safe substitutes.'}
+              </p>
             </div>
           </div>
 
           <div className="text-xs text-slate-400 flex items-center gap-2">
             <RefreshCw className="w-3.5 h-3.5 text-primary-400 animate-spin" />
-            <span>آخر تحديث: منذ 5 دقائق</span>
+            <span>{isAr ? 'آخر تحديث: منذ 5 دقائق' : 'Updated 5 mins ago'}</span>
           </div>
         </div>
 
@@ -45,16 +50,16 @@ export const ShortagePredictor = ({ onSelectAlternative }) => {
               className="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/60 backdrop-blur-md flex items-center justify-between gap-4 hover:border-slate-600 transition"
             >
               <div className="flex items-center gap-3">
-                <img src={item.image} alt={item.nameAr} className="w-12 h-12 rounded-xl object-cover" />
+                <img src={item.image} alt={item.name} className="w-12 h-12 rounded-xl object-cover" />
                 <div>
-                  <div className="font-bold text-sm text-white">{item.nameAr} ({item.name})</div>
-                  <div className="text-xs text-slate-400">{item.scientificNameAr}</div>
+                  <div className="font-bold text-sm text-white">{isAr ? item.nameAr : item.name}</div>
+                  <div className="text-xs text-slate-400">{isAr ? item.scientificNameAr : item.scientificName}</div>
                   <div className="mt-1 flex items-center gap-2">
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${item.shortageRisk === 'high' ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'bg-amber-500/20 text-amber-400 border border-amber-500/30'}`}>
-                      مؤشر النقص: {item.shortageRiskScore}%
+                      {isAr ? 'مؤشر النقص' : 'Shortage Index'}: {item.shortageRiskScore}%
                     </span>
                     <span className="text-[10px] text-slate-400 flex items-center gap-1">
-                      <TrendingDown className="w-3 h-3 text-red-400" /> انخفاض توريد
+                      <TrendingDown className="w-3 h-3 text-red-400" /> {isAr ? 'انخفاض توريد' : 'Supply Drop'}
                     </span>
                   </div>
                 </div>
@@ -64,7 +69,7 @@ export const ShortagePredictor = ({ onSelectAlternative }) => {
                 onClick={() => onSelectAlternative && onSelectAlternative(item)}
                 className="px-3 py-2 rounded-xl bg-primary-500/20 hover:bg-primary-500 text-primary-300 hover:text-white border border-primary-500/30 text-xs font-bold transition shrink-0 flex items-center gap-1"
               >
-                عرض البدائل
+                {isAr ? 'عرض البدائل' : 'View Alternatives'}
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -73,7 +78,7 @@ export const ShortagePredictor = ({ onSelectAlternative }) => {
 
         <div className="pt-2 text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
-          <span>جميع البدائل الموصى بها مطابقة تماماً للمادة الفعالة ومصرح بها من الهيئة العليا للدواء</span>
+          <span>{isAr ? 'جميع البدائل الموصى بها مطابقة تماماً للمادة الفعالة ومصرح بها من الهيئة العليا للدواء' : 'All recommended substitutes match active ingredients & are health authority approved.'}</span>
         </div>
 
       </div>

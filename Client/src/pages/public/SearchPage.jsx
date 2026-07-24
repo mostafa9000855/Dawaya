@@ -4,8 +4,12 @@ import { Search, Filter, SlidersHorizontal, ArrowLeftRight, FileText, CheckCircl
 import MedicineCard from '../../components/medicine/MedicineCard';
 import PriceCompareModal from '../../components/medicine/PriceCompareModal';
 import { mockMedicines } from '../../services/medicineService';
+import { useTheme } from '../../context/ThemeContext';
 
 export const SearchPage = () => {
+  const { lang } = useTheme();
+  const isAr = lang === 'ar';
+
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
   
@@ -16,12 +20,12 @@ export const SearchPage = () => {
   const [compareMedicine, setCompareMedicine] = useState(null);
 
   const categories = [
-    { id: 'all', nameAr: 'الكل' },
-    { id: 'Pain relief', nameAr: 'مسكنات الألم' },
-    { id: 'Antibiotics', nameAr: 'المضادات الحيوية' },
-    { id: 'Diabetes', nameAr: 'أدوية السكري' },
-    { id: 'Cold & Flu', nameAr: 'البرد والإنفلونزا' },
-    { id: 'Cardiovascular', nameAr: 'أمراض القلب' }
+    { id: 'all', nameAr: 'الكل', nameEn: 'All' },
+    { id: 'Pain relief', nameAr: 'مسكنات الألم', nameEn: 'Pain Relief' },
+    { id: 'Antibiotics', nameAr: 'المضادات الحيوية', nameEn: 'Antibiotics' },
+    { id: 'Diabetes', nameAr: 'أدوية السكري', nameEn: 'Diabetes' },
+    { id: 'Cold & Flu', nameAr: 'البرد والإنفلونزا', nameEn: 'Cold & Flu' },
+    { id: 'Cardiovascular', nameAr: 'أمراض القلب', nameEn: 'Cardiovascular' }
   ];
 
   let filtered = mockMedicines.filter(m => {
@@ -56,7 +60,7 @@ export const SearchPage = () => {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="ابحث باسم الدواء، المادة الفعالة، أو الشكوى المرضية..."
+              placeholder={isAr ? "ابحث باسم الدواء، المادة الفعالة، أو الشكوى المرضية..." : "Search medicine name, active ingredient, or symptom..."}
               className="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl pr-12 pl-4 py-3.5 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary-500 dark:text-white"
             />
           </div>
@@ -67,9 +71,9 @@ export const SearchPage = () => {
               onChange={(e) => setSortBy(e.target.value)}
               className="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl px-4 py-3.5 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none"
             >
-              <option value="popular">الأكثر شيوعاً</option>
-              <option value="priceLow">السعر: من الأقل للأعلى</option>
-              <option value="priceHigh">السعر: من الأعلى للأقل</option>
+              <option value="popular">{isAr ? "الأكثر شيوعاً" : "Most Popular"}</option>
+              <option value="priceLow">{isAr ? "السعر: من الأقل للأعلى" : "Price: Low to High"}</option>
+              <option value="priceHigh">{isAr ? "السعر: من الأعلى للأقل" : "Price: High to Low"}</option>
             </select>
           </div>
         </div>
@@ -87,7 +91,7 @@ export const SearchPage = () => {
                     : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
                 }`}
               >
-                {cat.nameAr}
+                {isAr ? cat.nameAr : cat.nameEn}
               </button>
             ))}
           </div>
@@ -99,42 +103,50 @@ export const SearchPage = () => {
               onChange={(e) => setPrescriptionOnly(e.target.checked)}
               className="w-4 h-4 text-primary-500 rounded focus:ring-primary-500"
             />
-            <span>عرض أدوية الروشتة فقط</span>
+            <span>{isAr ? "الأدوية التي تتطلب روشتة فقط" : "Prescription Only (Rx)"}</span>
           </label>
         </div>
 
       </div>
 
       {/* Results Header */}
-      <div className="flex items-center justify-between text-xs text-slate-500 font-semibold px-2">
-        <span>تم العثور على ({filtered.length}) دواء مطبق عليه الفلتر</span>
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+          {isAr ? `نتائج البحث (${filtered.length} دواء)` : `Search Results (${filtered.length} items)`}
+        </h2>
       </div>
 
-      {/* Results Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.map((med) => (
-          <MedicineCard
-            key={med._id}
-            medicine={med}
-            onComparePrices={(m) => setCompareMedicine(m)}
-          />
-        ))}
-      </div>
-
-      {filtered.length === 0 && (
-        <div className="text-center py-16 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-3">
+      {/* Medicines Grid */}
+      {filtered.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {filtered.map((medicine) => (
+            <MedicineCard
+              key={medicine._id}
+              medicine={medicine}
+              onComparePrices={(med) => setCompareMedicine(med)}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="bg-white dark:bg-slate-800 rounded-3xl p-12 text-center space-y-4 shadow-sm border border-slate-200 dark:border-slate-700">
           <div className="text-4xl">🔍</div>
-          <h3 className="font-bold text-lg text-slate-800 dark:text-slate-200">لم نجد دواء ينطبق عليه البحث</h3>
-          <p className="text-xs text-slate-500">جرب البحث بالمادة الفعالة أو استخدام المساعد الطبي الذكي للبدائل</p>
+          <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200">
+            {isAr ? "لم نجد نتائج مطابقة لمفردات البحث" : "No matching medicine found"}
+          </h3>
+          <p className="text-xs text-slate-500">
+            {isAr ? "تأكد من كتابة الاسم بطريقة صحيحة أو ابحث عن المادة الفعالة" : "Try searching by active ingredient or checking spelling"}
+          </p>
         </div>
       )}
 
-      {/* Compare Modal */}
-      <PriceCompareModal
-        medicine={compareMedicine}
-        isOpen={!!compareMedicine}
-        onClose={() => setCompareMedicine(null)}
-      />
+      {/* Price Comparison Modal */}
+      {compareMedicine && (
+        <PriceCompareModal
+          medicine={compareMedicine}
+          onClose={() => setCompareMedicine(null)}
+        />
+      )}
+
     </div>
   );
 };
