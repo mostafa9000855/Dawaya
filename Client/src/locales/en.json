@@ -1,0 +1,56 @@
+{
+  "appName": "Dawaya",
+  "appSubtitle": "Smart Medicine Ecosystem & Integrated Healthcare Platform",
+  "nav": {
+    "home": "Home",
+    "search": "Search Medicine",
+    "pharmacies": "Nearby Pharmacies",
+    "prescription": "Upload Prescription",
+    "reminders": "Pill Reminders",
+    "shortages": "Shortage Radar",
+    "orders": "My Orders",
+    "dashboard": "Dashboard",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "emergency": "Emergency Mode"
+  },
+  "hero": {
+    "badge": "✨ #1 AI-Powered Healthcare Ecosystem",
+    "title": "Find your medicine, compare prices, get delivered in minutes",
+    "subtitle": "Connecting patients, verified pharmacies, and AI healthcare assistants seamlessly in one unified platform.",
+    "searchPlaceholder": "Search by medicine name, active ingredient, or condition...",
+    "btnSearch": "Quick Search",
+    "btnUploadPrescription": "📸 AI Prescription Upload",
+    "statUsers": "50k+ Active Patients",
+    "statPharmacies": "1,200+ Verified Pharmacies",
+    "statMedicines": "15,000+ Registered Medicines"
+  },
+  "features": {
+    "title": "Why Dawaya Platform?",
+    "subtitle": "Cutting-edge features designed to bring safety, speed, and affordability to healthcare.",
+    "aiAlternatives": "Smart Alternatives Engine",
+    "aiAlternativesDesc": "Find exact active ingredient substitutes instantly when drugs are out of stock.",
+    "priceCompare": "Live Price Comparison",
+    "priceCompareDesc": "Compare prices and exclusive discounts across top surrounding pharmacies.",
+    "prescriptionOcr": "Prescription OCR Analysis",
+    "prescriptionOcrDesc": "Snap a photo of your prescription for instant AI drug recognition & matching.",
+    "mapSearch": "Interactive Pharmacy Map",
+    "mapSearchDesc": "Locate 24/7 pharmacies around you and see real-time inventory availability."
+  },
+  "shortageAlert": {
+    "title": "🚨 AI Medicine Shortage Predictor",
+    "subtitle": "Monitoring global supply chain indicators to alert patients and offer safe substitutes."
+  },
+  "roles": {
+    "user": "Patient / User",
+    "pharmacist": "Verified Pharmacist",
+    "admin": "System Admin"
+  },
+  "cart": {
+    "title": "Medicine Cart",
+    "checkout": "Proceed to Order",
+    "reserve": "Reserve at Pharmacy",
+    "empty": "Your cart is currently empty"
+  }
+}

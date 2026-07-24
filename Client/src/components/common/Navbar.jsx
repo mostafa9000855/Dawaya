@@ -1,0 +1,204 @@
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
+import { useCart } from '../../context/CartContext';
+import {
+  Pill,
+  Search,
+  MapPin,
+  FileText,
+  Clock,
+  ShoppingCart,
+  User,
+  Shield,
+  Stethoscope,
+  Sun,
+  Moon,
+  Globe,
+  Menu,
+  X,
+  Bot,
+  AlertTriangle
+} from 'lucide-react';
+
+export const Navbar = ({ onOpenAiAssistant }) => {
+  const { user, switchRole, logout } = useAuth();
+  const { darkMode, toggleTheme, dir, toggleLanguage } = useTheme();
+  const { cartItems } = useCart();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showRoleMenu, setShowRoleMenu] = useState(false);
+  const navigate = useNavigate();
+
+  const totalCartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+  return (
+    <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/60 dark:border-slate-800 transition-all duration-300">
+      {/* Top Banner - Role Switcher & System Status */}
+      <div className="bg-slate-900 dark:bg-slate-950 text-slate-300 text-xs py-1.5 px-4 flex items-center justify-between border-b border-slate-800">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            شبكة الصيدليات: متصلة (1,240 صيدلية)
+          </span>
+          <span className="hidden sm:inline text-slate-500">|</span>
+          <button 
+            onClick={onOpenAiAssistant}
+            className="hidden sm:flex items-center gap-1 text-accent-500 hover:text-accent-400 transition"
+          >
+            <Bot className="w-3.5 h-3.5" />
+            المساعد الطبي الذكي
+          </button>
+        </div>
+
+        {/* Role Selector Buttons for Demo presentation */}
+        <div className="flex items-center gap-1.5">
+          <span className="text-slate-400 text-[11px] hidden md:inline">وضع العرض:</span>
+          <button
+            onClick={() => switchRole('user')}
+            className={`px-2 py-0.5 rounded text-[11px] font-medium transition ${user?.role === 'user' ? 'bg-primary-500 text-white font-bold' : 'bg-slate-800 text-slate-400 hover:text-white'}`}
+          >
+            مريض
+          </button>
+          <button
+            onClick={() => switchRole('pharmacist')}
+            className={`px-2 py-0.5 rounded text-[11px] font-medium transition ${user?.role === 'pharmacist' ? 'bg-secondary-500 text-white font-bold' : 'bg-slate-800 text-slate-400 hover:text-white'}`}
+          >
+            صيدلي
+          </button>
+          <button
+            onClick={() => switchRole('admin')}
+            className={`px-2 py-0.5 rounded text-[11px] font-medium transition ${user?.role === 'admin' ? 'bg-purple-600 text-white font-bold' : 'bg-slate-800 text-slate-400 hover:text-white'}`}
+          >
+            آدمن
+          </button>
+        </div>
+      </div>
+
+      {/* Main Navbar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+        {/* Brand Logo */}
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-primary-600 via-primary-500 to-accent-500 p-0.5 shadow-lg shadow-primary-500/25 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center">
+            <div className="w-full h-full bg-white dark:bg-slate-900 rounded-[14px] flex items-center justify-center">
+              <Pill className="w-6 h-6 text-primary-500 group-hover:rotate-45 transition-transform duration-500" />
+            </div>
+          </div>
+          <div className="flex flex-col">
+            <span className="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-slate-900 via-primary-600 to-accent-600 dark:from-white dark:via-primary-400 dark:to-accent-400 bg-clip-text text-transparent">
+              دوائي <span className="text-xs font-normal px-1.5 py-0.5 rounded-full bg-primary-100 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 font-sans">Dawaya</span>
+            </span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium -mt-1">منظومة الدواء الذكية</span>
+          </div>
+        </Link>
+
+        {/* Navigation Links - Desktop */}
+        <nav className="hidden lg:flex items-center gap-1 bg-slate-100/60 dark:bg-slate-800/60 p-1.5 rounded-full border border-slate-200/50 dark:border-slate-700/50 text-sm font-medium">
+          <Link to="/" className="px-4 py-2 rounded-full hover:bg-white dark:hover:bg-slate-700 hover:shadow-sm transition text-slate-700 dark:text-slate-200">
+            الرئيسية
+          </Link>
+          <Link to="/search" className="px-4 py-2 rounded-full hover:bg-white dark:hover:bg-slate-700 hover:shadow-sm transition text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <Search className="w-4 h-4 text-primary-500" />
+            البحث عن دواء
+          </Link>
+          <Link to="/pharmacies" className="px-4 py-2 rounded-full hover:bg-white dark:hover:bg-slate-700 hover:shadow-sm transition text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <MapPin className="w-4 h-4 text-secondary-500" />
+            الصيدليات القريبة
+          </Link>
+          <Link to="/prescription" className="px-4 py-2 rounded-full hover:bg-white dark:hover:bg-slate-700 hover:shadow-sm transition text-slate-700 dark:text-slate-200 flex items-center gap-1.5 text-accent-600 dark:text-accent-400 font-semibold">
+            <FileText className="w-4 h-4" />
+            رفع روشتة
+          </Link>
+          <Link to="/reminders" className="px-4 py-2 rounded-full hover:bg-white dark:hover:bg-slate-700 hover:shadow-sm transition text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <Clock className="w-4 h-4 text-purple-500" />
+            منبه الجرعات
+          </Link>
+        </nav>
+
+        {/* Action Controls */}
+        <div className="flex items-center gap-2.5">
+          {/* Language Toggle */}
+          <button
+            onClick={() => toggleLanguage(dir === 'rtl' ? 'en' : 'ar')}
+            className="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-600 dark:text-slate-300 flex items-center gap-1 text-xs font-bold"
+            title="تغيير اللغة"
+          >
+            <Globe className="w-4 h-4 text-primary-500" />
+            <span>{dir === 'rtl' ? 'EN' : 'عربي'}</span>
+          </button>
+
+          {/* Theme Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-600 dark:text-slate-300"
+            title="الوضع الليلي"
+          >
+            {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-600" />}
+          </button>
+
+          {/* Cart Icon */}
+          <Link
+            to="/cart"
+            className="relative p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-700 dark:text-slate-200"
+          >
+            <ShoppingCart className="w-5 h-5" />
+            {totalCartCount > 0 && (
+              <span className="absolute -top-1 -right-1 bg-primary-500 text-white text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center ring-2 ring-white dark:ring-slate-900 shadow-md">
+                {totalCartCount}
+              </span>
+            )}
+          </Link>
+
+          {/* User Account / Role Portal Link */}
+          {user?.role === 'admin' ? (
+            <Link
+              to="/admin"
+              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-medium text-xs shadow-lg shadow-purple-500/25 transition"
+            >
+              <Shield className="w-4 h-4" />
+              لوحة الآدمن
+            </Link>
+          ) : user?.role === 'pharmacist' ? (
+            <Link
+              to="/pharmacist"
+              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-secondary-600 hover:bg-secondary-700 text-white font-medium text-xs shadow-lg shadow-secondary-500/25 transition"
+            >
+              <Stethoscope className="w-4 h-4" />
+              منظومة الصيدلي
+            </Link>
+          ) : (
+            <Link
+              to="/dashboard"
+              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-500 hover:bg-primary-600 text-white font-medium text-xs shadow-lg shadow-primary-500/25 transition"
+            >
+              <User className="w-4 h-4" />
+              حسابي
+            </Link>
+          )}
+
+          {/* Mobile Menu Toggle */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer Navigation */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-3 backdrop-blur-xl">
+          <Link to="/" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-800 dark:text-slate-200 font-medium">الرئيسية</Link>
+          <Link to="/search" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-800 dark:text-slate-200 font-medium">البحث عن دواء</Link>
+          <Link to="/pharmacies" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-800 dark:text-slate-200 font-medium">الصيدليات القريبة</Link>
+          <Link to="/prescription" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-accent-600 font-semibold">📸 رفع روشتة بالذكاء الاصطناعي</Link>
+          <Link to="/reminders" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-purple-600 font-medium">منبه الجرعات</Link>
+          <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-primary-600 font-bold">لوحة التحكم والمستندات</Link>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Navbar;
