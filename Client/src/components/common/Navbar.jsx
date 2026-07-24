@@ -29,7 +29,7 @@ import {
 
 export const Navbar = ({ onOpenAiAssistant, onOpenVoice, onOpenPillId }) => {
   const { user, switchRole, logout } = useAuth();
-  const { darkMode, toggleTheme, dir, toggleLanguage } = useTheme();
+  const { darkMode, toggleTheme, dir, lang, toggleLanguage } = useTheme();
   const { cartItems } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -148,12 +148,12 @@ export const Navbar = ({ onOpenAiAssistant, onOpenVoice, onOpenPillId }) => {
 
           {/* Language Toggle */}
           <button
-            onClick={() => toggleLanguage(dir === 'rtl' ? 'en' : 'ar')}
+            onClick={() => toggleLanguage(lang === 'ar' ? 'en' : 'ar')}
             className="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-600 dark:text-slate-300 flex items-center gap-1 text-xs font-bold"
-            title="تغيير اللغة"
+            title="تغيير اللغة / Change Language"
           >
             <Globe className="w-4 h-4 text-primary-500" />
-            <span>{dir === 'rtl' ? 'EN' : 'عربي'}</span>
+            <span>{lang === 'ar' ? 'EN' : 'عربي'}</span>
           </button>
 
           {/* Theme Toggle */}

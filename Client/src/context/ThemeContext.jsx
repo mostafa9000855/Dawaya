@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import i18n from '../locales/i18n';
 
 const ThemeContext = createContext();
 
@@ -8,10 +9,14 @@ export const ThemeProvider = ({ children }) => {
     return saved === 'dark';
   });
 
-  const [dir, setDir] = useState(() => {
-    return localStorage.getItem('dawaya_dir') || 'rtl';
+  const [lang, setLang] = useState(() => {
+    return localStorage.getItem('dawaya_lang') || 'ar';
   });
 
+  // Derived direction from language
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  // Sync dark mode with <html> class
   useEffect(() => {
     const root = document.documentElement;
     if (darkMode) {
@@ -23,21 +28,30 @@ export const ThemeProvider = ({ children }) => {
     }
   }, [darkMode]);
 
+  // Sync language + direction + i18next whenever lang changes
   useEffect(() => {
-    document.documentElement.dir = dir;
-    document.documentElement.lang = dir === 'rtl' ? 'ar' : 'en';
-    localStorage.setItem('dawaya_dir', dir);
-  }, [dir]);
+    const root = document.documentElement;
+    root.dir = dir;
+    root.lang = lang;
+    localStorage.setItem('dawaya_lang', lang);
+
+    // ← This is the missing piece: tell i18next to actually switch language
+    if (i18n.language !== lang) {
+      i18n.changeLanguage(lang);
+    }
+  }, [lang, dir]);
 
   const toggleTheme = () => setDarkMode(prev => !prev);
 
-  const toggleLanguage = (lang) => {
-    const newDir = lang === 'ar' ? 'rtl' : 'ltr';
-    setDir(newDir);
+  // Toggle between Arabic and English
+  const toggleLanguage = (targetLang) => {
+    // Accept 'ar' / 'en' or legacy 'ar' string
+    const next = targetLang === 'en' ? 'en' : 'ar';
+    setLang(next);
   };
 
   return (
-    <ThemeContext.Provider value={{ darkMode, toggleTheme, dir, toggleLanguage }}>
+    <ThemeContext.Provider value={{ darkMode, toggleTheme, dir, lang, toggleLanguage }}>
       {children}
     </ThemeContext.Provider>
   );
