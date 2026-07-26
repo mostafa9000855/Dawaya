@@ -8,6 +8,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
 
 import Navbar from './components/common/Navbar';
+import LiveActivityTicker from './components/common/LiveActivityTicker';
 import Footer from './components/common/Footer';
 import ChatWidget from './components/chat/ChatWidget';
 import AiAssistantModal from './components/ai/AiAssistantModal';
@@ -59,6 +60,8 @@ export function App() {
                     onOpenVoice={() => setVoiceSearchOpen(true)}
                     onOpenPillId={() => setPillIdentifierOpen(true)}
                   />
+
+                  <LiveActivityTicker />
 
                   <main>
                     <Routes>
