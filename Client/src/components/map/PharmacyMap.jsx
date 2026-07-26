@@ -91,7 +91,7 @@ export const PharmacyMap = ({ pharmacies = [], selectedPharmacy = null, onSelect
   const { isLoaded, loadError } = useJsApiLoader({
     googleMapsApiKey: apiKey,
     libraries: LIBRARIES,
-    language: isAr ? 'ar' : 'en',
+    language: 'ar',
     region: 'EG',
   });
 
